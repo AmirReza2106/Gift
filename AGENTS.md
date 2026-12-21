@@ -28,5 +28,5 @@ Run from `birthday-site/` (`npm install` first if `node_modules/` is missing):
 - Audio files must live in `public/audio/` to match `TRACKS[].src` values (`audio/track-01.wav`, no leading slash) in both dev and build. Adding tracks also requires a matching `{en, fa}` title/artist entry.
 - All visible strings are bilingual. Add/change text in both `I18N.en`/`I18N.fa`, `LETTER.content`, `TRACKS`, or `data-i18n` elements in `index.html` together. Persian digits use `FA_DIGITS`; RTL styling keys off `[dir="rtl"]` / `rtl:` variants.
 - User preferences persist in `localStorage` key `asay-prefs` (lang/theme/typeSound). The intro plays once per browser session via `sessionStorage` key `asay-intro-session`; remove it to replay the intro (`window.AStoryIntro.replay()` also exists).
-- The countdown targets Jalali 1 Dey in `Asia/Tehran`, not a Georgian date; `GIFT.number`/`GIFT.message` hold birthday-reveal content.
+- The countdown targets Jalali 3 Dey in `Asia/Tehran`, not a Georgian date; `GIFT.number`/`GIFT.message` hold birthday-reveal content.
 - Placeholder media (audio, portrait) is intentionally royalty-free/generated; don't add copyrighted assets.

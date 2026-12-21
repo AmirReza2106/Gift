@@ -7,7 +7,7 @@
    enabled : true  — the countdown gate is the locked first screen
              false — skip the gate entirely and continue straight into
                      the existing entry flow (prefs / welcome / home). */
-const GATE = { enabled: false };
+const GATE = { enabled: true };
 
 /* ---------------- I18N ---------------- */
 const I18N = {
@@ -1863,9 +1863,9 @@ const LetterUI = (() => {
 })();
 
 /* ---------------- BIRTHDAY COUNTDOWN GATE ----------------
-   First screen, locked until Jalali 1 Dey in Asia/Tehran (the original
-   countdown target). Reuses the same calendar helpers and unit order.
-   No skip/bypass; on zero it hands over to bootApp() unchanged. */
+   First screen, locked until Jalali 3 Dey in Asia/Tehran. Reuses the
+   shared calendar helpers and unit order. No skip/bypass; on zero it
+   hands over to bootApp() unchanged. */
 (() => {
   const tz = 'Asia/Tehran';
   const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
@@ -1876,12 +1876,12 @@ const LetterUI = (() => {
     return p;
   };
   const tehranPartsToUTC = p => Date.UTC(+p.year, +p.month-1, +p.day) - 3.5*3600e3;
-  function startOfDey(jy){
+  function startOfDay(jy, month, day){
     const guess = Date.UTC(jy+621, 11, 21, 12);
     for (let i=-16; i<=16; i++){
       const t = guess + i*864e5;
       const j = partsOf(t, 'persian');
-      if (+j.month === 10 && +j.day === 1){
+      if (+j.month === month && +j.day === day){
         const g = partsOf(t, 'gregory');
         return tehranPartsToUTC(g);
       }
@@ -1890,9 +1890,7 @@ const LetterUI = (() => {
   }
   function targetTime(){
     const p = partsOf(Date.now(), 'persian');
-    const jy = +p.year, jm = +p.month, jd = +p.day;
-    if (jm === 10 && jd === 1) return startOfDey(jy);   // the day itself: already reached
-    return jm < 10 ? startOfDey(jy) : startOfDey(jy+1);
+    return startOfDay(+p.year, 10, 3);   // Jalali 3 Dey, 00:00 Asia/Tehran
   }
 
   const gate = document.getElementById('gate');
