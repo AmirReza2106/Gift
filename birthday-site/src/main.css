@@ -1,0 +1,40 @@
+/* ============================================================
+   Tailwind CSS v4 entry for "A Story About You"
+   - Layer 1: Tailwind engine (utilities used for layout /
+     responsive / spacing / common styling)
+   - Layer 2: the original styles.css is imported UNCHANGED and
+     keeps full ownership of cinematic effects, animations,
+     typography, theme transitions and complex visuals.
+   - @theme inline maps the existing CSS-variable design system
+     so Tailwind utilities (bg-bg, text-ink, text-accent...)
+     automatically follow the active [data-theme] value.
+   ============================================================ */
+
+@import "tailwindcss";
+
+@theme inline {
+  /* design-system tokens exposed as Tailwind theme colors */
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-ink-lum: var(--ink-lum);
+  --color-ink-soft: var(--ink-soft);
+  --color-accent: var(--accent);
+  --color-candle: var(--candle);
+  --color-burgundy: var(--burgundy);
+
+  /* typography tokens */
+  --font-serif: var(--serif);
+  --font-display: var(--display);
+  --font-script: var(--script);
+  --font-fa: var(--fa);
+
+  /* motion token */
+  --ease-cine: var(--ease);
+}
+
+/* custom variant so utilities like rtl:text-right / ltr:text-left work */
+@custom-variant rtl (&:where([dir="rtl"] *));
+@custom-variant ltr (&:where([dir="ltr"] *));
+
+/* ---- original hand-written stylesheet (untouched) ---- */
+@import "../styles.css";

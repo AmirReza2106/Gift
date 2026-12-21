@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.idea/
+tool-results/
+download/
+upload/
+*.log
+.DS_Store
