@@ -5,10 +5,11 @@ import tailwindcss from '@tailwindcss/vite';
 // - Tailwind CSS v4 via the official @tailwindcss/vite plugin (no Play CDN).
 // - `public/` is copied verbatim into dist (currently holds audio/ tracks so
 //   the runtime paths `audio/track-*.wav` used in app.js keep working).
-// - base:'./' keeps the built site openable from any path.
+// - base: '/Gift/' on GitHub Actions (project Pages subpath); './' elsewhere so
+//   local dev, Cloudflare Pages and any-path dist/ keep working.
 export default defineConfig({
   plugins: [tailwindcss()],
-  base: './',
+  base: process.env.GITHUB_ACTIONS ? '/Gift/' : './',
   publicDir: 'public',
   server: {
     host: true,
