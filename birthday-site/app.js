@@ -25,6 +25,7 @@ const I18N = {
     bothNote: 'Entering the story...',
     welcomeTitle: 'Welcome Home',
     welcomeSub: 'A Story About You',
+    heroCredits: 'Happy Birthday',
     scroll: 'SCROLL',
     navHome: 'Home', navStory: 'This Year', navMemories: 'Memories',
     navNote: 'A Special Note',
@@ -33,7 +34,7 @@ const I18N = {
     themeToggle: 'Switch theme', langToggle: 'Switch language',
     musicCue: 'Do you feel like listening to some music?',
     musicCueGo: 'Let’s go',
-    secStory: 'This Year', secMemories: 'یه خاطره کوچیک', secNote: 'A Letter For You',
+    secStory: 'This Year', secMemories: 'A Little Memory', secNote: 'A Letter For You',
     noteSub: 'There are a few things I want you to read...',
     storyText: [
       'My 18th year has ended, and so have my school days. Now I’m stepping into a new chapter of my life — the age of youth, with all the thoughts and dreams in my head.',
@@ -89,6 +90,7 @@ const I18N = {
     bothNote: 'در حال ورود به قصه...',
     welcomeTitle: 'به خونه خوش اومدی',
     welcomeSub: 'روایتی از تو',
+    heroCredits: 'تولدت مبارک',
     scroll: 'پایین بیا',
     navHome: 'خانه', navStory: 'چکیده امسال', navMemories: 'خاطره‌ها',
     navNote: 'نامه‌ای برای تو',
@@ -283,27 +285,26 @@ const GIFT = {
 };
 
 /* ================= BIRTHDAY CREDITS CONFIG =================
-   Single content variable for the rolling hero credits. */
-const BIRTHDAY_CREDITS = 'تولدت مبارک';
-
-(() => {
+   Rolling hero credits text lives in I18N[lang].heroCredits. */
+function renderHeroCredits(text){
   const root = document.getElementById('heroCredits');
   const track = document.getElementById('heroCreditsTrack');
   if (!root || !track) return;
-  root.setAttribute('aria-label', BIRTHDAY_CREDITS);
+  root.setAttribute('aria-label', text);
   const group = () => {
     const g = document.createElement('span');
     g.className = 'credits-group';
     for (let i = 0; i < 7; i++){
       const line = document.createElement('span');
       line.className = 'credits-line';
-      line.textContent = BIRTHDAY_CREDITS;
+      line.textContent = text;
       g.appendChild(line);
     }
     return g;
   };
   track.replaceChildren(group(), group());   // two identical groups = seamless -50% loop
-})();
+}
+renderHeroCredits(I18N.en.heroCredits);
 
 /* ================= SCROLL-DRIVEN STORY / MEMORIES =================
    Sentence-level reveal tied to scroll progress. One passive scroll
@@ -507,6 +508,7 @@ function applyLang(lang){
   const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
   set('introTitle', t.welcomeTitle); set('introSub', t.welcomeSub);
   set('heroSub', t.heroSub);
+  renderHeroCredits(t.heroCredits);
   StoryScroll.render('storyText', t.storyText);
   StoryScroll.render('memoriesText', t.memoriesText);
   StoryScroll.refresh();

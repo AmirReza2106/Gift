@@ -515,7 +515,7 @@ section{position:relative;padding:0 24px}
 .hero-frame::before{display:none}
 .hero-credits{
   position:relative;width:100%;height:clamp(220px,36svh,360px);
-  overflow:hidden;direction:rtl;
+  overflow:hidden;
   -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%);
   mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%);
 }
@@ -529,11 +529,13 @@ section{position:relative;padding:0 24px}
   padding-bottom:clamp(1.4rem,3.6vh,2.4rem);
 }
 .credits-line{
-  display:block;font-family:var(--fa);font-weight:300;
+  display:block;font-family:var(--serif);font-weight:300;
   font-size:clamp(.8rem,2.2vw,1.4rem);line-height:1.5;
   color:var(--ink);letter-spacing:.02em;white-space:nowrap;
   text-shadow:0 2px 24px var(--shadow-strong);opacity:.9;
 }
+[dir="rtl"] .hero-credits{direction:rtl}
+[dir="rtl"] .credits-line{font-family:var(--fa);font-style:normal}
 .credits-group .credits-line:nth-child(even){opacity:.68}
 @keyframes creditsRoll{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-50%,0)}}
 .hero-sub{margin-top:18px;font-style:italic;font-weight:300;font-size:clamp(1rem,4.2vw,1.3rem);letter-spacing:.14em;color:var(--ink-soft)}
@@ -673,7 +675,7 @@ main.tw-entering,
   will-change:opacity,transform,filter;
 }
 .story-sentence.is-settled{opacity:1;transform:none;filter:none;will-change:auto}
-#memories .sec-title{font-family:var(--fa);font-weight:400;letter-spacing:0;direction:rtl}
+[dir="rtl"] #memories .sec-title{font-family:var(--fa);font-weight:400;letter-spacing:0;direction:rtl}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.6,.3,1), transform 1s cubic-bezier(.2,.6,.3,1)}
 .reveal.visible{opacity:1;transform:none}
 
